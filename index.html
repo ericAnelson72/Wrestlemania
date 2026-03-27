@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WWE/WWF Superstar Registry — Agent Naming Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Code+Pro:wght@400;600&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0a0e;
+  --surface: #14111a;
+  --surface2: #1c1824;
+  --border: #2a2436;
+  --text: #d0c9dc;
+  --text-dim: #746d82;
+  --face: #22c55e;
+  --heel: #ef4444;
+  --tweener: #f59e0b;
+  --glow-face: rgba(34,197,94,0.12);
+  --glow-heel: rgba(239,68,68,0.12);
+  --glow-tweener: rgba(245,158,11,0.12);
+  --gold: #fbbf24;
+  --purple: #a78bfa;
+  --cyan: #22d3ee;
+  --era-golden: #f59e0b;
+  --era-attitude: #ef4444;
+  --era-ruthless: #3b82f6;
+  --era-modern: #a855f7;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  min-height: 100vh;
+}
+
+.noise {
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;
+}
+
+.ropes {
+  position:fixed;top:0;left:0;width:100%;height:4px;
+  background:linear-gradient(90deg,var(--heel),var(--gold),var(--face),var(--purple),var(--heel));
+  z-index:10;
+}
+
+.container { position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:2rem 1.5rem;padding-top:2.5rem; }
+
+header { text-align:center;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border); }
+
+header h1 {
+  font-family:'Oswald',sans-serif;font-size:3rem;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--gold),#fff,var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  text-shadow:none;
+}
+header .sub {
+  font-family:'Barlow Condensed',sans-serif;font-size:1rem;
+  color:var(--text-dim);letter-spacing:0.15em;text-transform:uppercase;font-weight:300;
+}
+
+.controls { display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.75rem;align-items:center; }
+
+.search-box { flex:1;min-width:200px;position:relative; }
+.search-box input {
+  width:100%;padding:0.65rem 1rem 0.65rem 2.4rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:6px;
+  color:var(--text);font-family:'Source Code Pro',monospace;font-size:0.82rem;outline:none;
+  transition:border-color 0.2s;
+}
+.search-box input:focus { border-color:var(--gold); }
+.search-box::before { content:'⌕';position:absolute;left:0.8rem;top:50%;transform:translateY(-50%);color:var(--text-dim);font-size:1rem; }
+
+.btn {
+  padding:0.5rem 0.85rem;border-radius:5px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text-dim);font-family:'Barlow Condensed',sans-serif;
+  font-size:0.78rem;font-weight:600;cursor:pointer;letter-spacing:0.06em;
+  text-transform:uppercase;transition:all 0.2s;white-space:nowrap;
+}
+.btn:hover { border-color:var(--text-dim);color:var(--text); }
+.btn.a-face { border-color:var(--face);color:var(--face);background:var(--glow-face); }
+.btn.a-heel { border-color:var(--heel);color:var(--heel);background:var(--glow-heel); }
+.btn.a-tweener { border-color:var(--tweener);color:var(--tweener);background:var(--glow-tweener); }
+.btn.a-era { border-color:var(--purple);color:var(--purple);background:rgba(168,85,247,0.1); }
+.btn.a-style { border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,0.08); }
+.btn.a-stable { border-color:var(--gold);color:var(--gold);background:rgba(251,191,36,0.08); }
+
+.filter-row { display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.6rem;align-items:center; }
+.filter-row .label {
+  font-family:'Source Code Pro',monospace;font-size:0.65rem;text-transform:uppercase;
+  letter-spacing:0.1em;color:var(--text-dim);margin-right:0.2rem;font-weight:600;
+}
+
+.tag-btn {
+  padding:0.22rem 0.55rem;border-radius:3px;border:1px solid var(--border);
+  background:transparent;color:var(--text-dim);font-family:'Source Code Pro',monospace;
+  font-size:0.65rem;cursor:pointer;transition:all 0.2s;
+}
+.tag-btn:hover { border-color:var(--text-dim);color:var(--text); }
+.tag-btn.active { border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,0.06); }
+
+.stats-bar {
+  display:flex;gap:1.2rem;margin-bottom:1rem;flex-wrap:wrap;
+  font-family:'Source Code Pro',monospace;font-size:0.72rem;color:var(--text-dim);
+}
+.stats-bar span strong { color:var(--text); }
+
+.grid {
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0.65rem;
+}
+
+.card {
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:0.85rem 1rem;transition:all 0.2s;cursor:default;position:relative;overflow:hidden;
+}
+.card::before { content:'';position:absolute;top:0;left:0;width:3px;height:100%;border-radius:8px 0 0 8px; }
+.card.face::before { background:var(--face); }
+.card.heel::before { background:var(--heel); }
+.card.tweener::before { background:var(--tweener); }
+.card:hover { border-color:#3a3550;transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,0.3); }
+
+.card-top { display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.3rem; }
+
+.ring-name {
+  font-family:'Oswald',sans-serif;font-size:1.2rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;
+}
+.card.face .ring-name { color:var(--face); }
+.card.heel .ring-name { color:var(--heel); }
+.card.tweener .ring-name { color:var(--tweener); }
+
+.badges { display:flex;gap:0.3rem;align-items:center;flex-shrink:0; }
+.badge {
+  font-family:'Source Code Pro',monospace;font-size:0.55rem;text-transform:uppercase;
+  padding:0.12rem 0.4rem;border-radius:3px;letter-spacing:0.06em;font-weight:600;
+}
+.card.face .badge.align { background:var(--glow-face);color:var(--face); }
+.card.heel .badge.align { background:var(--glow-heel);color:var(--heel); }
+.card.tweener .badge.align { background:var(--glow-tweener);color:var(--tweener); }
+
+.era-badge { font-size:0.55rem;padding:0.12rem 0.4rem;border-radius:3px;font-family:'Source Code Pro',monospace;font-weight:600; }
+.era-golden { background:rgba(245,158,11,0.15);color:var(--era-golden); }
+.era-attitude { background:rgba(239,68,68,0.15);color:var(--era-attitude); }
+.era-ruthless { background:rgba(59,130,246,0.15);color:var(--era-ruthless); }
+.era-modern { background:rgba(168,85,247,0.15);color:var(--era-modern); }
+
+.real-name { font-size:0.78rem;color:var(--text-dim);margin-bottom:0.4rem;font-weight:300; }
+
+.finisher { font-size:0.8rem;margin-bottom:0.35rem; }
+.finisher strong { color:var(--gold);font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:0.03em; }
+
+.style-line { font-size:0.75rem;color:var(--text-dim);margin-bottom:0.45rem; }
+
+.tags { display:flex;gap:0.3rem;flex-wrap:wrap; }
+.tag {
+  font-family:'Source Code Pro',monospace;font-size:0.58rem;padding:0.12rem 0.4rem;
+  border-radius:3px;border:1px solid var(--border);color:var(--text-dim);
+}
+.tag.stable { border-color:rgba(251,191,36,0.25);color:var(--gold); }
+.tag.style { border-color:rgba(34,211,238,0.25);color:var(--cyan); }
+
+.agent-hint {
+  margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid var(--border);
+  font-size:0.72rem;color:var(--text-dim);font-style:italic;
+}
+.agent-hint strong { color:var(--text);font-style:normal; }
+
+.empty-state { grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--text-dim); }
+.empty-state .icon { font-size:2rem;margin-bottom:0.8rem;opacity:0.4; }
+
+@media(max-width:600px){
+  header h1{font-size:2rem;} .grid{grid-template-columns:1fr;} .controls{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="ropes"></div>
+<div class="container">
+<header>
+  <h1>Superstar Registry</h1>
+  <div class="sub">WWE / WWF Universe — Agent Naming Reference</div>
+</header>
+
+<div class="controls">
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search ring name, real name, finisher, stable..." autocomplete="off">
+  </div>
+  <button class="btn" data-align="all" onclick="setAlign('all',this)">All</button>
+  <button class="btn" data-align="face" onclick="setAlign('face',this)">Faces</button>
+  <button class="btn" data-align="heel" onclick="setAlign('heel',this)">Heels</button>
+  <button class="btn" data-align="tweener" onclick="setAlign('tweener',this)">Tweeners</button>
+</div>
+
+<div class="filter-row" id="era-filters"><span class="label">Era:</span></div>
+<div class="filter-row" id="style-filters"><span class="label">Style:</span></div>
+<div class="filter-row" id="stable-filters"><span class="label">Stable:</span></div>
+
+<div class="stats-bar" id="stats"></div>
+<div class="grid" id="grid"></div>
+</div>
+
+<script>
+const W = [
+// ═══ GOLDEN ERA ═══
+{n:"Hulk Hogan",r:"Terry Bollea",a:"face",era:"Golden",fin:"Atomic Leg Drop",style:["Powerhouse","Showman"],stables:["nWo","Mega Powers"],agent:"Flagship agent — maximum visibility, crowd-rallying orchestrator"},
+{n:"Andre The Giant",r:"André René Roussimoff",a:"face",era:"Golden",fin:"Sitdown Splash",style:["Giant","Powerhouse"],stables:[],agent:"Immovable anchor agent, sheer scale as intimidation"},
+{n:"\"Macho Man\" Randy Savage",r:"Randy Poffo",a:"face",era:"Golden",fin:"Flying Elbow Drop",style:["High-Flyer","Showman"],stables:["Mega Powers","nWo"],agent:"Precision aerial agent — intense, calculated, dramatic delivery"},
+{n:"Roddy Piper",r:"Roderick Toombs",a:"heel",era:"Golden",fin:"Sleeper Hold",style:["Brawler","Promo"],stables:[],agent:"Provocateur agent — disrupts with words before action"},
+{n:"Ultimate Warrior",r:"James Hellwig",a:"face",era:"Golden",fin:"Warrior Splash",style:["Powerhouse","Showman"],stables:[],agent:"Maximum-intensity burst agent, short explosive runtime"},
+{n:"Jake \"The Snake\" Roberts",r:"Aurelian Smith Jr.",a:"heel",era:"Golden",fin:"DDT",style:["Psychologist","Brawler"],stables:[],agent:"Psychological manipulation agent, sets traps before striking"},
+{n:"\"Million Dollar Man\" Ted DiBiase",r:"Ted DiBiase",a:"heel",era:"Golden",fin:"Million Dollar Dream",style:["Technician","Promo"],stables:["Money Inc."],agent:"Pay-to-play agent, resource-based power acquisition"},
+{n:"Ricky \"The Dragon\" Steamboat",r:"Richard Blood",a:"face",era:"Golden",fin:"Diving Crossbody",style:["Technician","High-Flyer"],stables:[],agent:"Precision technical agent — clean execution, zero waste"},
+{n:"Junkyard Dog",r:"Sylvester Ritter",a:"face",era:"Golden",fin:"Thump Powerslam",style:["Brawler","Showman"],stables:[],agent:"Crowd-favorite brute-force agent"},
+{n:"Greg \"The Hammer\" Valentine",r:"Jonathan Wisniski Jr.",a:"heel",era:"Golden",fin:"Figure-Four Leglock",style:["Technician","Brawler"],stables:[],agent:"Wear-down agent — methodical, persistent degradation"},
+{n:"\"Superfly\" Jimmy Snuka",r:"James Reiher",a:"face",era:"Golden",fin:"Superfly Splash",style:["High-Flyer"],stables:[],agent:"Pioneer leap agent — high-risk, high-reward execution"},
+{n:"Nikolai Volkoff",r:"Josip Peruzović",a:"heel",era:"Golden",fin:"Backbreaker",style:["Powerhouse"],stables:[],agent:"Foreign-adversary agent, antagonist by design"},
+{n:"The Iron Sheik",r:"Hossein Khosrow Ali Vaziri",a:"heel",era:"Golden",fin:"Camel Clutch",style:["Technician","Powerhouse"],stables:[],agent:"Submission-lock agent — grips and doesn't release"},
+{n:"\"Mr. Wonderful\" Paul Orndorff",r:"Paul Orndorff",a:"heel",era:"Golden",fin:"Piledriver",style:["Powerhouse","Brawler"],stables:[],agent:"Mirror-image rival agent, near-identical to flagship"},
+{n:"Brutus \"The Barber\" Beefcake",r:"Ed Leslie",a:"face",era:"Golden",fin:"Sleeper Hold",style:["Brawler","Showman"],stables:[],agent:"Post-process cleanup agent — finishes what others started"},
+{n:"Tito Santana",r:"Merced Solis",a:"face",era:"Golden",fin:"Flying Forearm",style:["Technician","High-Flyer"],stables:["Strike Force"],agent:"Reliable workhorse agent — consistent mid-tier performance"},
+{n:"Sgt. Slaughter",r:"Robert Remus",a:"face",era:"Golden",fin:"Cobra Clutch",style:["Brawler","Powerhouse"],stables:[],agent:"Disciplinary enforcement agent"},
+{n:"Honky Tonk Man",r:"Roy Farris",a:"heel",era:"Golden",fin:"Shake, Rattle and Roll",style:["Showman","Brawler"],stables:[],agent:"Longest-running mid-tier process — survives by avoidance"},
+{n:"King Kong Bundy",r:"Christopher Pallies",a:"heel",era:"Golden",fin:"Avalanche Splash / Five Count Pin",style:["Giant","Powerhouse"],stables:[],agent:"Overkill agent — demands extra confirmation of completion"},
+{n:"\"Ravishing\" Rick Rude",r:"Richard Rood",a:"heel",era:"Golden",fin:"Rude Awakening",style:["Powerhouse","Showman"],stables:["DX (manager)"],agent:"Swagger agent — style over substance, but substance is real"},
+{n:"Demolition (Ax & Smash)",r:"Bill Eadie / Barry Darsow",a:"heel",era:"Golden",fin:"Demolition Decapitation",style:["Powerhouse","Tag Team"],stables:["Demolition"],agent:"Twin-process destruction agents, synchronized execution"},
+{n:"The British Bulldogs",r:"Davey Boy Smith / Tom Billington",a:"face",era:"Golden",fin:"Running Powerslam",style:["Powerhouse","Technician","Tag Team"],stables:["British Bulldogs"],agent:"International partnership agents — complementary skill sets"},
+{n:"Mr. Perfect",r:"Curt Hennig",a:"heel",era:"Golden",fin:"Perfect-Plex",style:["Technician","Showman"],stables:[],agent:"Zero-defect agent — flawless execution guaranteed"},
+{n:"Hacksaw Jim Duggan",r:"James Duggan",a:"face",era:"Golden",fin:"Three Point Stance Clothesline",style:["Brawler"],stables:[],agent:"Simple brute-force agent, no complexity needed"},
+{n:"Koko B. Ware",r:"James Ware",a:"face",era:"Golden",fin:"Ghostbuster",style:["High-Flyer","Showman"],stables:[],agent:"Lightweight entertainment agent — flashy, crowd-pleasing"},
+{n:"Big Boss Man",r:"Ray Traylor",a:"face",era:"Golden",fin:"Boss Man Slam",style:["Brawler","Powerhouse"],stables:["Corporation"],agent:"Law-enforcement agent — authority-backed execution"},
+{n:"\"The Model\" Rick Martel",r:"Richard Vigneault",a:"heel",era:"Golden",fin:"Boston Crab",style:["Technician","Showman"],stables:["Strike Force"],agent:"Image-conscious agent — polished exterior masking real power"},
+
+// ═══ ATTITUDE ERA ═══
+{n:"Stone Cold Steve Austin",r:"Steve Williams",a:"face",era:"Attitude",fin:"Stone Cold Stunner",style:["Brawler","Promo"],stables:["Alliance"],agent:"Anti-establishment agent — operates outside all rules, maximum disruption"},
+{n:"The Rock",r:"Dwayne Johnson",a:"face",era:"Attitude",fin:"Rock Bottom / People's Elbow",style:["Showman","Brawler","Promo"],stables:["Nation of Domination","Corporation"],agent:"Charisma-first agent — electrifies every interaction, crossover capable"},
+{n:"The Undertaker",r:"Mark Calaway",a:"face",era:"Attitude",fin:"Tombstone Piledriver / Chokeslam",style:["Powerhouse","Psychologist","Brawler"],stables:["Ministry of Darkness","Brothers of Destruction"],agent:"Legacy agent — 30-year uptime, mythical-level persistence"},
+{n:"Mankind / Mick Foley",r:"Mick Foley",a:"face",era:"Attitude",fin:"Mandible Claw / Mr. Socko / Double-Arm DDT",style:["Hardcore","Psychologist","Promo"],stables:["DX (ally)","Rock 'N' Sock Connection"],agent:"Multi-persona agent — Mankind, Cactus Jack, Dude Love. Three modes, one core"},
+{n:"Triple H",r:"Paul Levesque",a:"heel",era:"Attitude",fin:"Pedigree",style:["Powerhouse","Technician","Psychologist"],stables:["DX","Evolution","The Authority","The McMahon-Helmsley Faction"],agent:"Political-power agent — wins through strategy, alliances, and force"},
+{n:"Shawn Michaels",r:"Michael Hickenbottom",a:"face",era:"Attitude",fin:"Sweet Chin Music",style:["High-Flyer","Technician","Showman"],stables:["DX","The Kliq","The Rockers"],agent:"Adaptive showstopper agent — adjusts to any opponent, any style"},
+{n:"Kane",r:"Glenn Jacobs",a:"tweener",era:"Attitude",fin:"Chokeslam / Tombstone Piledriver",style:["Powerhouse","Brawler"],stables:["Brothers of Destruction","Team Hell No","The Authority"],agent:"Destructive twin-process agent — Undertaker's mirror, unstable mode"},
+{n:"The Big Show",r:"Paul Wight",a:"tweener",era:"Attitude",fin:"WMD (Knockout Punch) / Chokeslam",style:["Giant","Powerhouse"],stables:["nWo","JeriShow"],agent:"Variable-loyalty giant agent — switches sides frequently"},
+{n:"X-Pac",r:"Sean Waltman",a:"face",era:"Attitude",fin:"X-Factor",style:["High-Flyer","Brawler"],stables:["DX","nWo","The Kliq"],agent:"Lightweight insurgent agent — punches above weight class"},
+{n:"Road Dogg",r:"Brian James",a:"face",era:"Attitude",fin:"Pumphandle Slam",style:["Brawler","Showman"],stables:["DX","New Age Outlaws"],agent:"Hype-man agent — builds energy before the main process"},
+{n:"Billy Gunn",r:"Monty Sopp",a:"face",era:"Attitude",fin:"Fameasser",style:["Powerhouse","Showman"],stables:["DX","New Age Outlaws"],agent:"Tag-team complement agent — better paired than solo"},
+{n:"Ken Shamrock",r:"Ken Shamrock",a:"face",era:"Attitude",fin:"Ankle Lock",style:["Technician","MMA"],stables:["Corporation"],agent:"Legitimate combat agent — real-world credentialed"},
+{n:"Val Venis",r:"Sean Morley",a:"face",era:"Attitude",fin:"Money Shot",style:["Showman","Technician"],stables:["Right to Censor"],agent:"Character-driven agent, persona over performance"},
+{n:"Al Snow",r:"Allen Sarven",a:"face",era:"Attitude",fin:"Snow Plow",style:["Hardcore","Technician"],stables:["J.O.B. Squad"],agent:"Underdog scrapper agent — resourceful with limited tools"},
+{n:"Goldust",r:"Dustin Runnels",a:"tweener",era:"Attitude",fin:"Curtain Call / Shattered Dreams",style:["Psychologist","Showman"],stables:["The Brotherhood"],agent:"Discomfort agent — unsettles opponents before engaging"},
+{n:"Mark Henry",r:"Mark Henry",a:"heel",era:"Attitude",fin:"World's Strongest Slam",style:["Powerhouse","Giant"],stables:["Nation of Domination"],agent:"Raw-strength agent — world-record-level force application"},
+{n:"The Godfather",r:"Charles Wright",a:"face",era:"Attitude",fin:"Pimp Drop",style:["Brawler","Showman"],stables:["Nation of Domination","Ministry of Darkness"],agent:"Good-times agent — de-escalation through entertainment"},
+{n:"D-Lo Brown",r:"Accie Connor",a:"face",era:"Attitude",fin:"Lo Down (Frog Splash) / Sky High",style:["High-Flyer","Powerhouse"],stables:["Nation of Domination"],agent:"Mid-tier reliable agent — versatile, underrated output"},
+{n:"Vader",r:"Leon White",a:"heel",era:"Attitude",fin:"Vader Bomb / Powerbomb",style:["Powerhouse","Giant"],stables:[],agent:"Demolition-grade agent — massive impact per operation"},
+{n:"Jeff Hardy",r:"Jeffrey Hardy",a:"face",era:"Attitude",fin:"Swanton Bomb / Twist of Fate",style:["High-Flyer","Daredevil","Showman"],stables:["Hardy Boyz","Team Xtreme"],agent:"High-risk agent — spectacular results or spectacular failure"},
+{n:"Matt Hardy",r:"Matthew Hardy",a:"tweener",era:"Attitude",fin:"Twist of Fate / Side Effect",style:["Technician","Brawler"],stables:["Hardy Boyz","Team Xtreme"],agent:"Calculated version of sibling agent — lower risk, steadier output"},
+{n:"Edge",r:"Adam Copeland",a:"heel",era:"Attitude",fin:"Spear / Edgecution",style:["Showman","Psychologist","Technician"],stables:["Rated-RKO","The Brood","E&C"],agent:"Opportunist agent — strikes at the exact right moment"},
+{n:"Christian",r:"Jason Reso",a:"face",era:"Attitude",fin:"Killswitch / Unprettier",style:["Technician","Showman"],stables:["E&C","The Brood","Coalition"],agent:"Undervalued complementary agent — better than metrics suggest"},
+{n:"Chris Jericho",r:"Chris Irvine",a:"tweener",era:"Attitude",fin:"Walls of Jericho / Codebreaker / Judas Effect",style:["Technician","Showman","Promo"],stables:["The Inner Circle","JeriShow"],agent:"Reinvention agent — new version deployed every cycle, always relevant"},
+{n:"Kurt Angle",r:"Kurt Angle",a:"tweener",era:"Attitude",fin:"Angle Lock / Angle Slam",style:["Technician","MMA","Showman"],stables:["Team Angle","The Alliance"],agent:"Olympic-grade precision agent — technically flawless, comedic mode available"},
+{n:"Big Boss Man (Attitude)",r:"Ray Traylor",a:"heel",era:"Attitude",fin:"Boss Man Slam",style:["Brawler","Hardcore"],stables:["Corporation","Ministry of Darkness"],agent:"Enforcer agent v2 — same core, darker alignment"},
+{n:"Rikishi",r:"Solofa Fatu Jr.",a:"face",era:"Attitude",fin:"Rikishi Driver / Banzai Drop / Stinkface",style:["Powerhouse","Showman"],stables:["Too Cool"],agent:"Crowd-entertainment agent — humiliation as a weapon"},
+{n:"Too Cool (Scotty 2 Hotty)",r:"Scott Garland",a:"face",era:"Attitude",fin:"The Worm",style:["Showman","High-Flyer"],stables:["Too Cool"],agent:"Viral moment agent — elaborate setup for simple payoff"},
+{n:"The Dudley Boyz",r:"Mark LoMonaco / Devon Hughes",a:"tweener",era:"Attitude",fin:"3D (Dudley Death Drop)",style:["Brawler","Hardcore","Tag Team"],stables:["Dudley Boyz"],agent:"Table-setting agents — build the structure, then destroy it"},
+{n:"The Hardy Boyz",r:"Matt & Jeff Hardy",a:"face",era:"Attitude",fin:"Twist of Fate / Swanton Bomb combo",style:["High-Flyer","Daredevil","Tag Team"],stables:["Hardy Boyz","Team Xtreme"],agent:"Extreme tandem agents — risk-taking pair that changed the game"},
+{n:"The APA (Bradshaw & Faarooq)",r:"John Layfield / Ron Simmons",a:"face",era:"Attitude",fin:"Clothesline from Hell",style:["Brawler","Powerhouse","Tag Team"],stables:["APA","Nation of Domination"],agent:"Mercenary agents — available for hire, guaranteed enforcement"},
+{n:"Test",r:"Andrew Martin",a:"face",era:"Attitude",fin:"Big Boot / Test Drive",style:["Powerhouse","Brawler"],stables:["T&A","Alliance","Corporation"],agent:"Promising prototype agent — high ceiling, inconsistent runtime"},
+{n:"Chyna",r:"Joan Laurer",a:"face",era:"Attitude",fin:"Pedigree / Low Blow",style:["Powerhouse","Brawler"],stables:["DX"],agent:"Glass-ceiling-breaker agent — operates in any environment regardless of classification"},
+{n:"Lita",r:"Amy Dumas",a:"face",era:"Attitude",fin:"Litasault (Moonsault) / DDT",style:["High-Flyer","Daredevil"],stables:["Team Xtreme","Rated-R"],agent:"Trailblazer agent — high-risk capability in constrained environment"},
+{n:"Trish Stratus",r:"Patricia Stratigeas",a:"face",era:"Attitude",fin:"Stratusfaction / Chick Kick",style:["Technician","Showman"],stables:[],agent:"Dominant-era-defining agent — set the standard for all successors"},
+
+// ═══ RUTHLESS AGGRESSION ═══
+{n:"John Cena",r:"John Cena",a:"face",era:"Ruthless Aggression",fin:"Attitude Adjustment (FU) / STF",style:["Powerhouse","Showman","Promo"],stables:[],agent:"Never-give-up agent — infinite retry logic, 17x champion-level persistence"},
+{n:"Batista",r:"Dave Bautista",a:"face",era:"Ruthless Aggression",fin:"Batista Bomb / Spinebuster",style:["Powerhouse"],stables:["Evolution"],agent:"Power-escalation agent — slow build to devastating output"},
+{n:"Randy Orton",r:"Randal Orton",a:"heel",era:"Ruthless Aggression",fin:"RKO / Punt Kick",style:["Technician","Psychologist"],stables:["Evolution","Legacy","Rated-RKO","The Authority"],agent:"Outta-nowhere agent — triggers instantly from any state"},
+{n:"Brock Lesnar",r:"Brock Lesnar",a:"heel",era:"Ruthless Aggression",fin:"F-5 / Kimura Lock",style:["Powerhouse","MMA"],stables:["Paul Heyman Guys"],agent:"Beast-mode agent — legitimate combat power, part-time deployment"},
+{n:"Eddie Guerrero",r:"Eduardo Guerrero",a:"face",era:"Ruthless Aggression",fin:"Frog Splash / Three Amigos",style:["Technician","High-Flyer","Showman"],stables:["Los Guerreros","Latino Heat"],agent:"Lie-cheat-steal agent — achieves goals through creative rule-bending"},
+{n:"Rey Mysterio",r:"Óscar Gutiérrez",a:"face",era:"Ruthless Aggression",fin:"619 / West Coast Pop",style:["High-Flyer","Lucha Libre"],stables:["Filthy Animals","LWO"],agent:"Lightweight speed agent — agility overcomes size limitations"},
+{n:"Booker T",r:"Booker Huffman",a:"face",era:"Ruthless Aggression",fin:"Scissors Kick / Book End / Spinarooni",style:["Brawler","Showman"],stables:["Harlem Heat","nWo"],agent:"Five-time agent — proven across multiple deployments and environments"},
+{n:"Rob Van Dam",r:"Rob Szatkowski",a:"face",era:"Ruthless Aggression",fin:"Five-Star Frog Splash / Van Daminator",style:["High-Flyer","Martial Arts"],stables:["Alliance","ECW"],agent:"Whole-damn-show agent — self-contained, full-stack performer"},
+{n:"JBL",r:"John Layfield",a:"heel",era:"Ruthless Aggression",fin:"Clothesline from Hell",style:["Brawler","Promo"],stables:["APA","Cabinet"],agent:"Self-made power agent — bought his way to the top, defends position ruthlessly"},
+{n:"Shelton Benjamin",r:"Shelton Benjamin",a:"face",era:"Ruthless Aggression",fin:"Paydirt / T-Bone Suplex",style:["Technician","High-Flyer"],stables:["Team Angle","The Hurt Business"],agent:"Pure-athlete agent — elite capability, underutilized by management"},
+{n:"Chris Benoit",r:"Chris Benoit",a:"face",era:"Ruthless Aggression",fin:"Crippler Crossface / Diving Headbutt",style:["Technician"],stables:["The Radicalz"],agent:"Technical-excellence agent — submits problems through superior method"},
+{n:"William Regal",r:"Darren Matthews",a:"heel",era:"Ruthless Aggression",fin:"Power of the Punch / Regal Stretch",style:["Technician","Brawler"],stables:["The Authority"],agent:"Old-school precision agent — proper methods, devastating results"},
+{n:"Umaga",r:"Eddie Fatu",a:"heel",era:"Ruthless Aggression",fin:"Samoan Spike",style:["Powerhouse","Brawler"],stables:[],agent:"Uncontrollable force agent — devastating but requires handler"},
+{n:"MVP",r:"Alvin Burke Jr.",a:"heel",era:"Ruthless Aggression",fin:"Playmaker / Drive-By Kick",style:["Showman","Brawler"],stables:["The Hurt Business"],agent:"Self-promoting agent — values own metrics above all"},
+{n:"CM Punk",r:"Phil Brooks",a:"tweener",era:"Ruthless Aggression",fin:"GTS (Go To Sleep) / Anaconda Vise",style:["Technician","Promo","Psychologist"],stables:["Straight Edge Society","New Nexus"],agent:"Voice-of-the-voiceless agent — disrupts from within, speaks truth to power"},
+{n:"John Morrison",r:"John Hennigan",a:"face",era:"Ruthless Aggression",fin:"Starship Pain / Moonlight Drive",style:["High-Flyer","Showman"],stables:["MNM"],agent:"Parkour agent — creative traversal through any obstacle"},
+{n:"Carlito",r:"Carly Colón",a:"tweener",era:"Ruthless Aggression",fin:"Backstabber",style:["Technician","Showman"],stables:["Colón Family"],agent:"Cool factor agent — style-first with literal backstab capability"},
+{n:"Jack Swagger",r:"Jake Hager",a:"heel",era:"Ruthless Aggression",fin:"Ankle Lock / Swagger Bomb",style:["Technician","Powerhouse"],stables:["The Real Americans"],agent:"All-American agent — credentialed but needs direction"},
+{n:"The Miz",r:"Michael Mizanin",a:"heel",era:"Ruthless Aggression",fin:"Skull Crushing Finale",style:["Showman","Promo"],stables:["Miz & Morrison"],agent:"Must-see agent — constant self-promotion masks genuine capability"},
+{n:"Sheamus",r:"Stephen Farrelly",a:"face",era:"Ruthless Aggression",fin:"Brogue Kick / White Noise",style:["Brawler","Powerhouse"],stables:["The Bar","Celtic Warriors"],agent:"Irish brute-force agent — direct, powerful, no-nonsense execution"},
+{n:"Alberto Del Rio",r:"Alberto Rodríguez",a:"heel",era:"Ruthless Aggression",fin:"Cross Armbreaker",style:["Technician","Showman"],stables:[],agent:"Aristocrat agent — demands premium treatment, targets weak points"},
+{n:"Mark Henry (Hall of Pain)",r:"Mark Henry",a:"heel",era:"Ruthless Aggression",fin:"World's Strongest Slam",style:["Powerhouse","Giant"],stables:[],agent:"Late-career peak agent — maximum output after years of underutilization"},
+{n:"Beth Phoenix",r:"Elizabeth Copeland",a:"face",era:"Ruthless Aggression",fin:"Glam Slam",style:["Powerhouse"],stables:["Divas of Doom"],agent:"Glamazon agent — combines elegance with raw power"},
+{n:"Mickie James",r:"Mickie James",a:"face",era:"Ruthless Aggression",fin:"Mick Kick / Mickie-DT",style:["Technician","High-Flyer"],stables:[],agent:"Tenacious underdog agent — defeats larger opponents through skill"},
+
+// ═══ MODERN ERA ═══
+{n:"Roman Reigns",r:"Leati Anoa'i",a:"heel",era:"Modern",fin:"Spear / Superman Punch",style:["Powerhouse","Promo"],stables:["The Shield","The Bloodline"],agent:"Tribal chief agent — commands hierarchy, delegates through lieutenants"},
+{n:"Seth Rollins",r:"Colby Lopez",a:"face",era:"Modern",fin:"Curb Stomp / Pedigree / Burn It Down Knee",style:["High-Flyer","Technician","Showman"],stables:["The Shield","The Authority"],agent:"Architect agent — designs complex plans, adapts mid-execution"},
+{n:"Dean Ambrose / Jon Moxley",r:"Jonathan Good",a:"tweener",era:"Modern",fin:"Dirty Deeds / Death Rider",style:["Brawler","Hardcore","Psychologist"],stables:["The Shield"],agent:"Unhinged chaos agent — unpredictable output, impossible to counter"},
+{n:"AJ Styles",r:"Allen Jones",a:"face",era:"Modern",fin:"Phenomenal Forearm / Styles Clash / Calf Crusher",style:["High-Flyer","Technician"],stables:["The Club","The OC","Bullet Club"],agent:"Phenomenal agent — best-in-class across every metric"},
+{n:"Daniel Bryan",r:"Bryan Danielson",a:"face",era:"Modern",fin:"Yes Lock / Running Knee",style:["Technician","Submission"],stables:["Team Hell No","Wyatt Family"],agent:"Grassroots agent — people-powered, overcomes system resistance"},
+{n:"Finn Bálor",r:"Fergal Devitt",a:"face",era:"Modern",fin:"Coup de Grâce",style:["High-Flyer","Technician"],stables:["Bullet Club","The Judgment Day"],agent:"Dual-mode agent — standard mode and Demon King elevated mode"},
+{n:"Kevin Owens",r:"Kevin Steen",a:"tweener",era:"Modern",fin:"Pop-Up Powerbomb / Stunner",style:["Brawler","Powerhouse","Promo"],stables:["KO-Mania"],agent:"Prize-fighter agent — mercenary, fights for highest reward"},
+{n:"Sami Zayn",r:"Rami Sebei",a:"face",era:"Modern",fin:"Helluva Kick / Blue Thunder Bomb",style:["Technician","High-Flyer","Showman"],stables:["The Bloodline (honorary)"],agent:"Lovable underdog agent — persists through rejection until accepted"},
+{n:"Braun Strowman",r:"Adam Scherr",a:"face",era:"Modern",fin:"Running Powerslam",style:["Giant","Powerhouse"],stables:["Wyatt Family"],agent:"Monster-among-men agent — overwhelms through sheer scale"},
+{n:"Drew McIntyre",r:"Andrew Galloway",a:"face",era:"Modern",fin:"Claymore Kick / Future Shock DDT",style:["Powerhouse","Brawler"],stables:["3MB","The Chosen One"],agent:"Redemption-arc agent — failed, rebuilt, returned stronger"},
+{n:"Bobby Lashley",r:"Franklin Lashley",a:"heel",era:"Modern",fin:"Spear / Hurt Lock",style:["Powerhouse","MMA"],stables:["The Hurt Business"],agent:"All-mighty agent — pure dominant force, legitimate credentials"},
+{n:"The Fiend / Bray Wyatt",r:"Windham Rotunda",a:"heel",era:"Modern",fin:"Sister Abigail / Mandible Claw",style:["Psychologist","Showman","Supernatural"],stables:["Wyatt Family","Firefly Fun House"],agent:"Mind-game agent — multiple personas, reality-warping presentation"},
+{n:"Cody Rhodes",r:"Cody Runnels",a:"face",era:"Modern",fin:"Cross Rhodes / Cody Cutter",style:["Technician","Showman","Promo"],stables:["The Nightmare Family","Legacy","Stardust"],agent:"Finish-the-story agent — completes what predecessors started"},
+{n:"Rhea Ripley",r:"Demi Bennett",a:"heel",era:"Modern",fin:"Riptide",style:["Powerhouse","Brawler"],stables:["The Judgment Day","Mami"],agent:"Nightmare agent — intimidation plus execution, dominant presence"},
+{n:"Becky Lynch",r:"Rebecca Quin",a:"face",era:"Modern",fin:"Dis-Arm-Her / Manhandle Slam",style:["Technician","Brawler","Promo"],stables:["Four Horsewomen"],agent:"The-Man agent — transcended category, became the standard"},
+{n:"Charlotte Flair",r:"Ashley Fliehr",a:"heel",era:"Modern",fin:"Figure-Eight / Natural Selection",style:["Technician","Powerhouse"],stables:["Four Horsewomen"],agent:"Genetically-superior agent — built on legacy platform, exceeds predecessor"},
+{n:"Sasha Banks",r:"Mercedes Moné",a:"face",era:"Modern",fin:"Bank Statement / Frog Splash",style:["Technician","High-Flyer"],stables:["Four Horsewomen"],agent:"Boss agent — demands top billing, backs it up technically"},
+{n:"Bayley",r:"Pamela Martinez",a:"heel",era:"Modern",fin:"Rose Plant / Bayley-to-Belly",style:["Technician","Showman"],stables:["Four Horsewomen","Damage CTRL"],agent:"Role-model agent — v1 hugger, v2 villain. Major version pivot"},
+{n:"Asuka",r:"Kanako Urai",a:"face",era:"Modern",fin:"Asuka Lock",style:["Technician","Martial Arts"],stables:["Kabuki Warriors"],agent:"Nobody-is-ready agent — undefeated streak mode, submission specialist"},
+{n:"Bianca Belair",r:"Bianca Crawford",a:"face",era:"Modern",fin:"KOD (Kiss of Death)",style:["Powerhouse","High-Flyer"],stables:[],agent:"EST agent — strongest, fastest, toughest. All benchmarks maximized"},
+{n:"Alexa Bliss",r:"Alexis Kaufman",a:"tweener",era:"Modern",fin:"Twisted Bliss / DDT",style:["Showman","Psychologist"],stables:["Firefly Fun House"],agent:"Little-miss-bliss agent — compact package, character-driven shifts"},
+{n:"The New Day (Kofi Kingston)",r:"Kofi Sarkodie-Mensah",a:"face",era:"Modern",fin:"Trouble in Paradise",style:["High-Flyer","Showman"],stables:["New Day"],agent:"Power-of-positivity agent — team synergy maximizes individual output"},
+{n:"The New Day (Big E)",r:"Ettore Ewen",a:"face",era:"Modern",fin:"Big Ending",style:["Powerhouse","Showman"],stables:["New Day"],agent:"Hype-man-turned-main-event agent — team role expanded to solo capability"},
+{n:"The New Day (Xavier Woods)",r:"Austin Watson",a:"face",era:"Modern",fin:"Lost in the Woods / Honor Roll",style:["High-Flyer","Technician"],stables:["New Day"],agent:"Intellectual backbone agent — strategist behind the team"},
+{n:"The Usos (Jimmy & Jey)",r:"Jonathan & Joshua Fatu",a:"heel",era:"Modern",fin:"1D / Uso Splash",style:["High-Flyer","Tag Team","Brawler"],stables:["The Bloodline"],agent:"Twin-process enforcers — indistinguishable, interchangeable execution"},
+{n:"Solo Sikoa",r:"Joseph Fatu",a:"heel",era:"Modern",fin:"Samoan Spike / Spinning Solo",style:["Powerhouse","Brawler"],stables:["The Bloodline"],agent:"Street champion agent — raw, unpolished, devastatingly effective"},
+{n:"LA Knight",r:"Shaun Ricker",a:"face",era:"Modern",fin:"BFT (Blunt Force Trauma)",style:["Brawler","Promo","Showman"],stables:[],agent:"Yeah agent — crowd-driven, catchphrase-powered momentum builder"},
+{n:"Gunther",r:"Walter Hahn",a:"heel",era:"Modern",fin:"Powerbomb / Last Symphony",style:["Technician","Powerhouse"],stables:["Imperium"],agent:"Ring-general agent — total match control, European precision"},
+{n:"Damian Priest",r:"Luis Martínez",a:"tweener",era:"Modern",fin:"South of Heaven Chokeslam / The Reckoning",style:["Powerhouse","Brawler"],stables:["The Judgment Day"],agent:"Archer-of-infamy agent — calculated aggression, faction enforcer"},
+{n:"Dominik Mysterio",r:"Dominik Gutiérrez",a:"heel",era:"Modern",fin:"619 / Frog Splash",style:["High-Flyer","Showman"],stables:["The Judgment Day","LWO"],agent:"Heel-son agent — turned on legacy to forge own path"},
+{n:"Jey Uso",r:"Joshua Fatu",a:"face",era:"Modern",fin:"Uso Splash / Superkick",style:["High-Flyer","Showman"],stables:["The Bloodline"],agent:"Breakout-solo agent — separated from twin process, found own identity"},
+{n:"Jade Cargill",r:"Jade Cargill",a:"face",era:"Modern",fin:"Jaded",style:["Powerhouse"],stables:[],agent:"Undefeated-streak agent — dominant win record, physically elite"},
+{n:"IYO SKY",r:"Masako Kato",a:"heel",era:"Modern",fin:"Over the Moonsault",style:["High-Flyer","Technician"],stables:["Damage CTRL"],agent:"Genius-of-the-sky agent — aerial superiority specialist"},
+{n:"Tiffany Stratton",r:"Tiffany Stratton",a:"heel",era:"Modern",fin:"Prettiest Moonsault Ever",style:["High-Flyer","Showman","Powerhouse"],stables:[],agent:"It-girl agent — self-designated top priority, flashy execution"},
+{n:"Nia Jax",r:"Savelina Fanene",a:"heel",era:"Modern",fin:"Annihilator / Samoan Drop",style:["Powerhouse","Giant"],stables:[],agent:"Not-like-most agent — overpowers through sheer physical advantage"},
+
+// ═══ LEGENDS SPANNING ERAS ═══
+{n:"Ric Flair",r:"Richard Fliehr",a:"heel",era:"Golden",fin:"Figure-Four Leglock",style:["Technician","Showman","Promo"],stables:["Four Horsemen","Evolution"],agent:"Nature Boy agent — 16x champion, limousine-ridin', jet-flyin' legacy system"},
+{n:"\"Stone Cold\" Steve Austin (ECW)",r:"Steve Williams",a:"heel",era:"Golden",fin:"Stun Gun / Stunner",style:["Technician","Brawler"],stables:["Hollywood Blonds","The Dangerous Alliance"],agent:"Pre-transformation agent — same core engine, different persona wrapper"},
+{n:"Bret \"Hitman\" Hart",r:"Bret Hart",a:"face",era:"Golden",fin:"Sharpshooter",style:["Technician"],stables:["Hart Foundation","Hart Dynasty"],agent:"Best-there-is agent — excellence of execution, technical perfection"},
+{n:"Owen Hart",r:"Owen Hart",a:"heel",era:"Golden",fin:"Sharpshooter / Enzuigiri",style:["Technician","High-Flyer"],stables:["Hart Foundation","Nation of Domination"],agent:"Sibling-rivalry agent — fork of parent system, fierce independent operation"},
+{n:"British Bulldog",r:"Davey Boy Smith",a:"face",era:"Golden",fin:"Running Powerslam",style:["Powerhouse","Technician"],stables:["Hart Foundation","British Bulldogs"],agent:"Transatlantic bridge agent — connects UK and North American systems"},
+{n:"Yokozuna",r:"Rodney Anoa'i",a:"heel",era:"Golden",fin:"Banzai Drop",style:["Giant","Powerhouse"],stables:["Camp Cornette"],agent:"Immovable super-heavyweight agent — gravity-based dominance"},
+{n:"Diesel",r:"Kevin Nash",a:"face",era:"Golden",fin:"Jackknife Powerbomb",style:["Powerhouse","Giant"],stables:["The Kliq","nWo"],agent:"Big-daddy-cool agent — imposing presence, surprisingly agile for scale"},
+{n:"Razor Ramon",r:"Scott Hall",a:"face",era:"Golden",fin:"Razor's Edge",style:["Powerhouse","Showman"],stables:["The Kliq","nWo"],agent:"Bad-guy agent — cool-factor personified, ladder-match innovator"},
+{n:"Sycho Sid / Sid Vicious",r:"Sid Eudy",a:"heel",era:"Golden",fin:"Powerbomb",style:["Powerhouse","Giant"],stables:["The Corporation"],agent:"Ruler-of-the-world agent — volatile power, unpredictable deployment"},
+{n:"\"The Heartbreak Kid\" Shawn Michaels (v1)",r:"Michael Hickenbottom",a:"heel",era:"Golden",fin:"Sweet Chin Music / Superkick",style:["High-Flyer","Technician","Showman"],stables:["The Rockers","The Kliq"],agent:"Mr. WrestleMania agent — peak performance at highest-stakes events"},
+{n:"The Rock (Nation Era)",r:"Dwayne Johnson",a:"heel",era:"Attitude",fin:"Rock Bottom / People's Elbow",style:["Brawler","Promo"],stables:["Nation of Domination"],agent:"Corporate heel variant — same agent, aligned with power structure"},
+
+// ═══ ADDITIONAL LEGENDS / DEEP CUTS ═══
+{n:"Dusty Rhodes",r:"Virgil Runnels",a:"face",era:"Golden",fin:"Bionic Elbow",style:["Brawler","Promo"],stables:["The Dream Team"],agent:"Common-man agent — connects with the people, blue-collar execution"},
+{n:"\"Rowdy\" Roddy Piper",r:"Roderick Toombs",a:"tweener",era:"Golden",fin:"Sleeper Hold",style:["Brawler","Promo"],stables:[],agent:"Hot Rod agent — incites chaos through provocation and talk"},
+{n:"Don Muraco",r:"Don Muraco",a:"heel",era:"Golden",fin:"Tombstone Piledriver",style:["Powerhouse","Technician"],stables:[],agent:"Magnificent agent — power combined with surprising technical ability"},
+{n:"Wendi Richter",r:"Wendi Richter",a:"face",era:"Golden",fin:"Small Package",style:["Technician"],stables:[],agent:"Rock-n-wrestling agent — mainstream crossover pioneer"},
+{n:"Sensational Sherri",r:"Sherri Martel",a:"heel",era:"Golden",fin:"Loaded Purse Strike",style:["Showman","Manager"],stables:["Mega Powers"],agent:"Manager/handler agent — enhances primary agent's effectiveness through interference"},
+{n:"Papa Shango",r:"Charles Wright",a:"heel",era:"Golden",fin:"Shoulder Breaker",style:["Supernatural","Showman"],stables:[],agent:"Voodoo agent — psychological warfare through supernatural presentation"},
+{n:"Tatanka",r:"Chris Chavis",a:"face",era:"Golden",fin:"Samoan Drop / End of the Trail",style:["Brawler","Powerhouse"],stables:[],agent:"Undefeated-streak agent v1 — momentum-based effectiveness"},
+{n:"I.R.S.",r:"Mike Rotunda",a:"heel",era:"Golden",fin:"Write Off (Samoan Drop)",style:["Technician","Showman"],stables:["Money Inc."],agent:"Tax-collector agent — takes what you owe whether you like it or not"},
+{n:"\"Superstar\" Billy Graham",r:"Eldridge Wayne Coleman",a:"heel",era:"Golden",fin:"Bearhug",style:["Powerhouse","Showman"],stables:[],agent:"Template agent — the original prototype that inspired Hogan, Ventura, and Jesse"},
+{n:"Bob Backlund",r:"Bob Backlund",a:"tweener",era:"Golden",fin:"Crossface Chickenwing",style:["Technician","Submission"],stables:[],agent:"Long-reign technical agent — quiet competence, eventual unhinged mode"},
+{n:"Earthquake",r:"John Tenta",a:"heel",era:"Golden",fin:"Earthquake Splash",style:["Giant","Powerhouse"],stables:["Natural Disasters"],agent:"Seismic-event agent — ground-shaking impact, paired with Typhoon"},
+{n:"Typhoon",r:"Fred Ottman",a:"face",era:"Golden",fin:"Tidal Wave Splash",style:["Giant","Powerhouse"],stables:["Natural Disasters"],agent:"Partner-dependent agent — effective in tandem formation"},
+{n:"Legion of Doom (Hawk & Animal)",r:"Michael Hegstrand / Joe Laurinaitis",a:"face",era:"Golden",fin:"Doomsday Device",style:["Powerhouse","Tag Team"],stables:["Legion of Doom"],agent:"What-a-rush tandem agents — most dominant tag combination ever deployed"},
+{n:"Irwin R. Schyster",r:"Mike Rotunda",a:"heel",era:"Golden",fin:"Write Off",style:["Technician"],stables:["Money Inc."],agent:"See I.R.S. — penalty enforcement agent"},
+{n:"The Bushwhackers",r:"Butch Miller / Luke Williams",a:"face",era:"Golden",fin:"Battering Ram",style:["Brawler","Comedy"],stables:[],agent:"Comic-relief agents — entertainment value over combat metrics"},
+{n:"Mankind (Foley v2)",r:"Mick Foley",a:"face",era:"Attitude",fin:"Mandible Claw",style:["Hardcore","Psychologist"],stables:["Rock 'N' Sock Connection"],agent:"Sock puppet agent — Mr. Socko deployment as secondary weapon"},
+{n:"Cactus Jack (Foley v3)",r:"Mick Foley",a:"tweener",era:"Attitude",fin:"Double-Arm DDT / Piledriver on thumbtacks",style:["Hardcore","Deathmatch"],stables:[],agent:"Hardcore mode engaged — maximum pain tolerance, barbed-wire compatible"},
+{n:"Dude Love (Foley v4)",r:"Mick Foley",a:"face",era:"Attitude",fin:"Sweet Shin Music / Love Handle",style:["Showman","Comedy"],stables:[],agent:"Peace-and-love mode — same agent, groovy interface skin"},
+{n:"The Godwinns (Henry & Phineas)",r:"Mark Canterbury / Dennis Knight",a:"face",era:"Attitude",fin:"Slop Drop",style:["Brawler","Tag Team"],stables:["Southern Justice"],agent:"Blue-collar tandem agents — unrefined but effective"},
+{n:"\"The Lethal Weapon\" Steve Blackman",r:"Steve Blackman",a:"face",era:"Attitude",fin:"Pump Kick / Martial Arts Strikes",style:["Martial Arts","Technician"],stables:["Head Cheese"],agent:"Lethal-weapon agent — legitimate martial arts combat capability"},
+{n:"Ivory",r:"Lisa Moretti",a:"heel",era:"Attitude",fin:"Poison Ivory DDT",style:["Technician","Brawler"],stables:["Right to Censor"],agent:"Morality-enforcement agent — censors what doesn't meet standards"},
+{n:"Stacy Keibler",r:"Stacy Keibler",a:"face",era:"Ruthless Aggression",fin:"Various",style:["Showman"],stables:["WCW/Alliance"],agent:"Distraction agent — diverts attention while primary agents execute"},
+{n:"Torrie Wilson",r:"Torrie Wilson",a:"face",era:"Ruthless Aggression",fin:"Nose Job",style:["Showman"],stables:[],agent:"Brand-ambassador agent — visibility over combat metrics"},
+{n:"Molly Holly",r:"Nora Greenwald",a:"heel",era:"Ruthless Aggression",fin:"Molly-Go-Round",style:["Technician","High-Flyer"],stables:[],agent:"Underrated technical agent — overshadowed by flashier peers"},
+{n:"Victoria",r:"Lisa Marie Varon",a:"heel",era:"Ruthless Aggression",fin:"Widow's Peak",style:["Powerhouse","Brawler"],stables:[],agent:"Vengeance agent — driven by grudge, uses unique finisher approach"},
+{n:"Santino Marella",r:"Anthony Carelli",a:"face",era:"Ruthless Aggression",fin:"The Cobra",style:["Comedy","Showman"],stables:[],agent:"Comedy-relief agent — surprisingly effective, sock-puppet weapon v2"},
+{n:"Vladimir Kozlov",r:"Oleg Prudius",a:"heel",era:"Ruthless Aggression",fin:"Iron Curtain Headbutt",style:["Powerhouse","MMA"],stables:[],agent:"Foreign-threat agent — imposing but limited move set"},
+{n:"R-Truth",r:"Ron Killings",a:"face",era:"Modern",fin:"Little Jimmy / Lie Detector",style:["Showman","Brawler","Comedy"],stables:["What's Up"],agent:"Chaos-comedy agent — unpredictable, breaks fourth wall, surprisingly agile"},
+{n:"Cesaro",r:"Claudio Castagnoli",a:"face",era:"Modern",fin:"Neutralizer / Cesaro Swing",style:["Technician","Powerhouse"],stables:["The Bar","The Real Americans"],agent:"Swiss-superman agent — elite power and technique, criminally underutilized"},
+{n:"Rusev / Miro",r:"Miroslav Barnyashev",a:"heel",era:"Modern",fin:"Accolade / Machka Kick",style:["Powerhouse","Brawler"],stables:["Rusev Day"],agent:"Crush agent — submission-lock until system gives up"},
+{n:"Nakamura",r:"Shinsuke Nakamura",a:"tweener",era:"Modern",fin:"Kinshasa",style:["Technician","Martial Arts","Showman"],stables:[],agent:"King-of-strong-style agent — artistic presentation masking devastating strikes"},
+{n:"Keith Lee",r:"Keith Lee",a:"face",era:"Modern",fin:"Spirit Bomb / Big Bang Catastrophe",style:["Powerhouse","High-Flyer"],stables:[],agent:"Bask-in-his-glory agent — big man with impossible agility"},
+{n:"Otis",r:"Nikola Bogojevic",a:"face",era:"Modern",fin:"Caterpillar / Vader Bomb",style:["Powerhouse","Comedy"],stables:["Heavy Machinery","Alpha Academy"],agent:"Dozovic agent — loveable heavy-duty processor"},
+{n:"Chad Gable",r:"Charles Betts",a:"heel",era:"Modern",fin:"Chaos Theory / Ankle Lock",style:["Technician","Submission"],stables:["Alpha Academy","American Alpha"],agent:"Master Gable agent — Olympic credentials, vastly underestimated"},
+{n:"Theory / Austin Theory",r:"Austin White",a:"heel",era:"Modern",fin:"A-Town Down",style:["Powerhouse","Showman"],stables:["The Way"],agent:"Selfie-generation agent — self-documenting, Vince's chosen heir"},
+{n:"Pete Dunne / Butch",r:"Peter England",a:"face",era:"Modern",fin:"Bitter End",style:["Technician","Brawler"],stables:["Brawling Brutes"],agent:"Small-joint-manipulation agent — finds and exploits specific weak points"},
+{n:"Riddick Moss / Madcap Moss",r:"Mike Rallis",a:"face",era:"Modern",fin:"Punchline",style:["Powerhouse","Showman"],stables:[],agent:"Rebranded agent — shed old gimmick, found new purpose"},
+{n:"Omos",r:"Tolulope Omogbehin",a:"heel",era:"Modern",fin:"Double Chokeslam",style:["Giant"],stables:["AJ Styles ally"],agent:"Colossus agent — maximum scale, minimum complexity"},
+{n:"Karrion Kross",r:"Kevin Kesar",a:"heel",era:"Modern",fin:"Krossjacket",style:["Powerhouse","Psychologist"],stables:["Kross & Scarlett"],agent:"Tick-tock agent — inevitable countdown, psychological pressure"},
+{n:"Logan Paul",r:"Logan Paul",a:"heel",era:"Modern",fin:"Lucky Punch / Buckshot Lariat",style:["High-Flyer","Showman"],stables:[],agent:"Crossover-celebrity agent — outside talent imported, surprisingly effective"},
+{n:"Jinder Mahal",r:"Yuvraj Dhesi",a:"heel",era:"Modern",fin:"Khallas",style:["Powerhouse"],stables:["3MB","The Maharaja"],agent:"Modern maharaja agent — unexpected title run, international market expansion"},
+{n:"Bron Breakker",r:"Bronson Rechsteiner",a:"face",era:"Modern",fin:"Spear / Frankensteiner",style:["Powerhouse","High-Flyer"],stables:["Steiner Legacy"],agent:"Next-gen legacy agent — father's power, modern speed upgrade"},
+{n:"Carmelo Hayes",r:"Carmelo Hayes",a:"heel",era:"Modern",fin:"Nothing But Net / First 48",style:["High-Flyer","Technician"],stables:[],agent:"Him agent — self-declared top priority, backs it up athletically"},
+{n:"Trick Williams",r:"Matrick Belton",a:"face",era:"Modern",fin:"Trick Shot",style:["Showman","Brawler"],stables:[],agent:"Whoop-that-trick agent — crowd-driven energy, rising fast"},
+{n:"Liv Morgan",r:"Gionna Daddio",a:"heel",era:"Modern",fin:"Oblivion",style:["High-Flyer","Brawler"],stables:["Riott Squad","Judgment Day"],agent:"Revenge-tour agent — scorned, now weaponized and dangerous"},
+{n:"Naomi",r:"Trinity Fatu",a:"face",era:"Modern",fin:"Rear View / Split-Legged Moonsault",style:["High-Flyer","Showman"],stables:["Funkadactyls","Team BAD"],agent:"Glow agent — lights up any environment, athletic versatility"},
+{n:"Natalya",r:"Natalie Neidhart",a:"face",era:"Modern",fin:"Sharpshooter",style:["Technician","Submission"],stables:["Hart Dynasty"],agent:"Legacy technical agent — carries Hart family codebase forward"},
+{n:"Shayna Baszler",r:"Shayna Baszler",a:"heel",era:"Modern",fin:"Kirifuda Clutch",style:["MMA","Submission","Technician"],stables:["Four Horsewomen of MMA"],agent:"Submission-specialist agent — legitimate combat background, locks down targets"},
+{n:"Dakota Kai",r:"Cheree Crowley",a:"heel",era:"Modern",fin:"GTK (Go To Kick)",style:["Technician","Brawler"],stables:["Damage CTRL"],agent:"Team-player agent — elevates faction effectiveness"},
+{n:"Raquel Rodriguez",r:"Victoria González",a:"face",era:"Modern",fin:"Tejana Bomb",style:["Powerhouse"],stables:[],agent:"Big-mami-cool agent — dominant size with technical ability"},
+];
+
+let fAlign="all",fEra="all",fStyle="all",fStable="all",searchTerm="";
+
+const allEras=[...new Set(W.map(w=>w.era))].sort();
+const allStyles=[...new Set(W.flatMap(w=>w.style))].sort();
+const allStables=[...new Set(W.flatMap(w=>w.stables).filter(Boolean))].sort();
+
+function buildFilters(){
+  const ef=document.getElementById("era-filters");
+  const sf=document.getElementById("style-filters");
+  const stf=document.getElementById("stable-filters");
+  allEras.forEach(e=>{const b=document.createElement("button");b.className="tag-btn";b.textContent=e;
+    b.onclick=()=>{fEra=fEra===e?"all":e;document.querySelectorAll("#era-filters .tag-btn").forEach(x=>x.classList.remove("active"));if(fEra!=="all")b.classList.add("active");render();};ef.appendChild(b);});
+  allStyles.forEach(s=>{const b=document.createElement("button");b.className="tag-btn";b.textContent=s;
+    b.onclick=()=>{fStyle=fStyle===s?"all":s;document.querySelectorAll("#style-filters .tag-btn").forEach(x=>x.classList.remove("active"));if(fStyle!=="all")b.classList.add("active");render();};sf.appendChild(b);});
+  // Show top stables only
+  const topStables=allStables.filter(s=>W.filter(w=>w.stables.includes(s)).length>=2).slice(0,25);
+  topStables.forEach(s=>{const b=document.createElement("button");b.className="tag-btn";b.textContent=s;
+    b.onclick=()=>{fStable=fStable===s?"all":s;document.querySelectorAll("#stable-filters .tag-btn").forEach(x=>x.classList.remove("active"));if(fStable!=="all")b.classList.add("active");render();};stf.appendChild(b);});
+}
+
+function setAlign(a,btn){
+  fAlign=a;
+  document.querySelectorAll(".controls .btn").forEach(b=>b.classList.remove("a-face","a-heel","a-tweener","a-era"));
+  if(a==="face")btn.classList.add("a-face");
+  else if(a==="heel")btn.classList.add("a-heel");
+  else if(a==="tweener")btn.classList.add("a-tweener");
+  render();
+}
+
+document.getElementById("search").addEventListener("input",e=>{searchTerm=e.target.value.toLowerCase();render();});
+
+function eraClass(era){return era==="Golden"?"era-golden":era==="Attitude"?"era-attitude":era==="Ruthless Aggression"?"era-ruthless":"era-modern";}
+
+function getFiltered(){
+  return W.filter(w=>{
+    if(fAlign!=="all"&&w.a!==fAlign)return false;
+    if(fEra!=="all"&&w.era!==fEra)return false;
+    if(fStyle!=="all"&&!w.style.includes(fStyle))return false;
+    if(fStable!=="all"&&!w.stables.includes(fStable))return false;
+    if(searchTerm){
+      const h=(w.n+w.r+w.fin+w.style.join(" ")+w.stables.join(" ")+w.agent+w.era).toLowerCase();
+      if(!h.includes(searchTerm))return false;
+    }
+    return true;
+  });
+}
+
+function render(){
+  const f=getFiltered();
+  const g=document.getElementById("grid");
+  const s=document.getElementById("stats");
+  const faces=f.filter(w=>w.a==="face").length;
+  const heels=f.filter(w=>w.a==="heel").length;
+  const tweeners=f.filter(w=>w.a==="tweener").length;
+  s.innerHTML=`<span>Showing <strong>${f.length}</strong> of ${W.length}</span>
+    <span style="color:var(--face)">● Faces <strong>${faces}</strong></span>
+    <span style="color:var(--heel)">● Heels <strong>${heels}</strong></span>
+    <span style="color:var(--tweener)">● Tweeners <strong>${tweeners}</strong></span>`;
+
+  if(!f.length){g.innerHTML=`<div class="empty-state"><div class="icon">🔔</div><p>No superstars match current filters</p></div>`;return;}
+
+  g.innerHTML=f.map(w=>`
+    <div class="card ${w.a}">
+      <div class="card-top">
+        <div class="ring-name">${w.n}</div>
+        <div class="badges">
+          <span class="era-badge ${eraClass(w.era)}">${w.era==="Ruthless Aggression"?"Ruthless":w.era}</span>
+          <span class="badge align">${w.a==="tweener"?"tweener":w.a}</span>
+        </div>
+      </div>
+      <div class="real-name">${w.r}</div>
+      <div class="finisher"><strong>Finisher:</strong> ${w.fin}</div>
+      <div class="tags">
+        ${w.style.map(s=>`<span class="tag style">${s}</span>`).join("")}
+        ${w.stables.filter(Boolean).map(s=>`<span class="tag stable">${s}</span>`).join("")}
+      </div>
+      <div class="agent-hint"><strong>Agent use:</strong> ${w.agent}</div>
+    </div>
+  `).join("");
+}
+
+buildFilters();render();
+document.querySelector('.btn[data-align="all"]').click();
+</script>
+</body>
+</html>
